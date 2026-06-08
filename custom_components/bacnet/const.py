@@ -33,6 +33,7 @@ CONF_SELECT_ALL = "select_all"
 
 # Naming
 CONF_USE_DESCRIPTION = "use_description"
+CONF_WRITE_PRIORITY = "write_priority"
 
 # COV & Polling
 CONF_ENABLE_COV = "enable_cov"
@@ -121,6 +122,8 @@ PROP_POLARITY = 84
 # ---------------------------------------------------------------------------
 # Priority levels for BACnet writes (1-16, lower = higher priority)
 # ---------------------------------------------------------------------------
+MIN_WRITE_PRIORITY = 1
+MAX_WRITE_PRIORITY = 16
 DEFAULT_WRITE_PRIORITY = 16  # Lowest priority — safe default
 
 # ---------------------------------------------------------------------------

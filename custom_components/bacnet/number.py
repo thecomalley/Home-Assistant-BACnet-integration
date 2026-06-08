@@ -20,6 +20,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
+    CONF_WRITE_PRIORITY,
     DATA_CLIENT,
     DATA_COORDINATOR,
     DATA_OBJECTS,
@@ -94,7 +95,9 @@ class BACnetNumber(BACnetEntity, NumberEntity):
         obj: dict[str, Any],
     ) -> None:
         super().__init__(coordinator, entry, obj)
-        self._write_priority = DEFAULT_WRITE_PRIORITY
+        self._write_priority = entry.options.get(
+            CONF_WRITE_PRIORITY, DEFAULT_WRITE_PRIORITY
+        )
 
         # Set native unit from BACnet units
         units = obj.get("units")

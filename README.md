@@ -159,8 +159,8 @@ This information appears in the Home Assistant device registry, so you can see e
 
 All writes to commandable objects use the BACnet **Priority Array** (ASHRAE 135):
 
-- **Turn ON / Set value** → writes at priority level 16 (safe default)
-- **Turn OFF** → writes `inactive` (0) at priority 16
+- **Turn ON / Set value** → writes at the configured priority level (default 16)
+- **Turn OFF** → writes `inactive` (0) at the same configured priority
 
 Binary outputs use the `Enumerated` BACnet type (`0 = inactive`, `1 = active`), compliant with ASHRAE 135.
 

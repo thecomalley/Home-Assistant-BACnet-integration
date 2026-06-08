@@ -23,11 +23,15 @@ from .const import (
     CONF_POLLING_INTERVAL,
     CONF_SELECTED_OBJECTS,
     CONF_USE_DESCRIPTION,
+    CONF_WRITE_PRIORITY,
     DEFAULT_COV_INCREMENT,
     DEFAULT_DOMAIN_MAP,
     DEFAULT_ENABLE_COV,
     DEFAULT_POLLING_INTERVAL,
     DEFAULT_USE_DESCRIPTION,
+    DEFAULT_WRITE_PRIORITY,
+    MAX_WRITE_PRIORITY,
+    MIN_WRITE_PRIORITY,
     SUPPORTED_DOMAINS,
 )
 
@@ -49,7 +53,7 @@ class BACnetOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
-        """First options step — COV, polling interval, naming toggle."""
+        """First options step — COV, polling interval, naming, write priority."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -57,6 +61,13 @@ class BACnetOptionsFlow(config_entries.OptionsFlow):
             polling = user_input.get(CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL)
             if not isinstance(polling, int) or polling < 1:
                 errors["base"] = "invalid_polling_interval"
+
+            write_priority = user_input.get(CONF_WRITE_PRIORITY, DEFAULT_WRITE_PRIORITY)
+            if (
+                not isinstance(write_priority, int)
+                or not MIN_WRITE_PRIORITY <= write_priority <= MAX_WRITE_PRIORITY
+            ):
+                errors["base"] = "invalid_write_priority"
 
             if not errors:
                 # Merge with existing options so domain mapping is preserved
@@ -78,6 +89,9 @@ class BACnetOptionsFlow(config_entries.OptionsFlow):
         current_cov_inc = self._config_entry.options.get(
             CONF_COV_INCREMENT, DEFAULT_COV_INCREMENT
         )
+        current_write_priority = self._config_entry.options.get(
+            CONF_WRITE_PRIORITY, DEFAULT_WRITE_PRIORITY
+        )
 
         schema = vol.Schema(
             {
@@ -89,6 +103,12 @@ class BACnetOptionsFlow(config_entries.OptionsFlow):
                     vol.Coerce(int), vol.Range(min=1)
                 ),
                 vol.Optional(CONF_USE_DESCRIPTION, default=current_desc): bool,
+                vol.Optional(
+                    CONF_WRITE_PRIORITY, default=current_write_priority
+                ): vol.All(
+                    vol.Coerce(int),
+                    vol.Range(min=MIN_WRITE_PRIORITY, max=MAX_WRITE_PRIORITY),
+                ),
             }
         )
 
